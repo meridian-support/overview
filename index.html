@@ -73,7 +73,8 @@
     /* ── Founders ── */
     .founders { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
     .founder { background: var(--white); padding: 44px 40px; }
-    .founder-avatar { width: 44px; height: 44px; background: var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1rem; font-weight: 600; color: var(--gold); margin-bottom: 20px; }
+    .founder-avatar { width: 88px; height: 88px; border-radius: 50%; overflow: hidden; margin-bottom: 20px; border: 3px solid var(--border); }
+    .founder-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .founder-name { font-family: var(--serif); font-size: 1.55rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
     .founder-role { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
     .founder-bio { font-size: 0.88rem; line-height: 1.8; color: var(--ink-mid); margin-bottom: 24px; }
@@ -135,6 +136,11 @@
     .footer-logo { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--ink); }
     .footer-logo span { color: var(--gold); }
     footer p { font-size: 0.75rem; color: var(--ink-soft); }
+
+    /* ── Copy toast ── */
+    .copy-toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--ink); color: var(--white); font-size: 0.78rem; font-weight: 500; padding: 10px 20px; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 999; }
+    .copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    [data-copy] { cursor: pointer; }
 
     /* ── Fade animation ── */
     .fade { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
@@ -202,9 +208,9 @@
   <div class="container nav-inner">
     <a href="#" class="nav-logo">Meridian<span>.</span></a>
     <span class="nav-location">Bengaluru · Dublin</span>
-    <a href="mailto:mywebid007@gmail.com" class="nav-cta">
+    <a href="#contact" class="nav-cta">
       <span class="nav-cta-short">Contact Us</span>
-      <span class="nav-cta-full">mywebid007@gmail.com</span>
+      <span class="nav-cta-full">Get in Touch</span>
     </a>
   </div>
 </nav>
@@ -216,7 +222,7 @@
     <h1>Digital presence for ambitious businesses <em>across India</em></h1>
     <p class="hero-tagline">"Your business, online. Done right."</p>
     <p>Some of India's most respected businesses — companies with loyal customers, years of hard-won reputation — are invisible online. Not because they lack quality, but because they have never had the right team to translate that reputation into a digital presence that works. We are that team.</p>
-    <a href="mailto:mywebid007@gmail.com" class="hero-cta">
+    <a href="#contact" class="hero-cta">
       Start a conversation
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
@@ -261,7 +267,7 @@
 
     <div class="founders fade d1">
       <div class="founder">
-        <div class="founder-avatar">KB</div>
+        <div class="founder-avatar"><img src="assets/kshama.jpg" alt="Kshama BN" /></div>
         <div class="founder-name">Kshama BN</div>
         <div class="founder-role">Co-Founder — Strategy, Project Delivery &amp; Client Success</div>
         <p class="founder-bio">Kshama brings the rigour of institutional management to every engagement. She holds an MBA from the Indian Institute of Management (IIM) Udaipur and a Bachelor of Engineering in Electronics &amp; Communication from BMS Institute of Technology, Bangalore. She is a certified Project Management Professional (PMP) and an AWS Certified AI Practitioner, with experience spanning 5G, telecom, and IT transformation across organisations in India.<br><br>At Meridian, Kshama leads project governance, client communication, and delivery — ensuring that every commitment is met on time and to standard.</p>
@@ -274,7 +280,7 @@
         </div>
       </div>
       <div class="founder">
-        <div class="founder-avatar">KM</div>
+        <div class="founder-avatar"><img src="assets/karan.jpg" alt="Karan Magdum" /></div>
         <div class="founder-name">Karan Magdum</div>
         <div class="founder-role">Co-Founder — Technology &amp; Digital Architecture</div>
         <p class="founder-bio">Karan is a software engineer with over six years of experience across Nokia (5G Control Plane), Philips (MRI Healthcare Platform), and Amazon Web Services (AWS), where he currently works as a Software Engineer in Dublin, Ireland. He holds a Master of Science in Computer Science from University College Dublin and a Bachelor of Engineering from BMS Institute of Technology, Bangalore.<br><br>At Meridian, Karan leads the technical architecture of every product we build — from website infrastructure to automation and integrations — ensuring what is delivered is not just visually strong, but technically sound and built to last.</p>
@@ -362,7 +368,7 @@
       </div>
     </div>
 
-    <div class="cta-block fade d2">
+    <div class="cta-block fade d2" id="contact">
       <div>
         <h3>Ready to talk?</h3>
         <p>A 15-minute call is enough to see whether Meridian is the right fit for your business. We typically respond within a few hours on weekdays.</p>
@@ -378,9 +384,9 @@
         </div>
         <div>
           <div class="cta-link-label">Email</div>
-          <a href="mailto:mywebid007@gmail.com" class="cta-link">
+          <a class="cta-link" data-copy="meridian.your.support@gmail.com" title="Click to copy email">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
-            mywebid007@gmail.com
+            meridian.your.support@gmail.com
           </a>
         </div>
         <div>
@@ -395,6 +401,8 @@
   </div>
 </section>
 
+<div class="copy-toast" id="copyToast">Email copied to clipboard</div>
+
 <footer>
   <div class="container">
     <div class="footer-inner">
@@ -405,10 +413,24 @@
 </footer>
 
 <script>
+  // Fade-in on scroll
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
   }, { threshold: 0.1 });
   document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+  // Copy email to clipboard
+  const toast = document.getElementById('copyToast');
+  let toastTimer;
+  document.querySelectorAll('[data-copy]').forEach(el => {
+    el.addEventListener('click', () => {
+      navigator.clipboard.writeText(el.dataset.copy).then(() => {
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    });
+  });
 </script>
 </body>
 </html>
