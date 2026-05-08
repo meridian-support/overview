@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian — Digital Presence for Institutions & Businesses in Pune</title>
+  <meta name="description" content="Meridian builds websites, admissions funnels, and social media for colleges and businesses in Pune that reflect their actual standing." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #0f1923;
+      --ink-mid:  #3a4a58;
+      --ink-soft: #7a8a98;
+      --gold:     #b8964e;
+      --gold-lt:  #d4af72;
+      --cream:    #f9f7f4;
+      --white:    #ffffff;
+      --border:   #e4ddd3;
+      --serif:    'Cormorant Garamond', Georgia, serif;
+      --sans:     'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Utilities ── */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    .gold-line {
+      display: block; width: 40px; height: 2px;
+      background: var(--gold); margin-bottom: 24px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    nav .container {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--ink); letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    nav a.cta-nav {
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--gold);
+      text-decoration: none; border-bottom: 1px solid var(--gold-lt);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+    nav a.cta-nav:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 100px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 500; line-height: 1.18;
+      color: var(--ink); max-width: 680px;
+      margin-bottom: 28px;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero p {
+      font-size: 1.05rem; line-height: 1.75;
+      color: var(--ink-mid); max-width: 580px;
+      margin-bottom: 44px;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--white);
+      background: var(--ink); padding: 14px 28px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .hero-cta:hover { background: var(--gold); transform: translateY(-1px); }
+    .hero-cta svg { width: 14px; height: 14px; }
+
+    /* ── Stats strip ── */
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 64px 0;
+    }
+    .stat {
+      padding: 36px 32px;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--serif); font-size: 2.6rem; font-weight: 600;
+      color: var(--gold); line-height: 1; margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink-soft);
+    }
+
+    /* ── Section ── */
+    section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    .section-label {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 500; line-height: 1.22;
+      color: var(--ink); margin-bottom: 20px;
+    }
+    .section-body {
+      font-size: 1rem; line-height: 1.8;
+      color: var(--ink-mid); max-width: 620px;
+    }
+
+    /* ── Packages ── */
+    .packages {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; border: 1px solid var(--border);
+      margin-top: 56px;
+    }
+    .package {
+      padding: 40px 32px;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .package:last-child { border-right: none; }
+    .package.featured { background: var(--ink); }
+    .package-tag {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    .package:not(.featured) .package-tag { color: var(--gold); }
+    .package.featured .package-tag { color: var(--gold-lt); }
+    .package-name {
+      font-family: var(--serif); font-size: 1.6rem; font-weight: 600;
+      margin-bottom: 8px; line-height: 1.1;
+    }
+    .package:not(.featured) .package-name { color: var(--ink); }
+    .package.featured .package-name { color: var(--white); }
+    .package-for {
+      font-size: 0.82rem; line-height: 1.6; margin-bottom: 24px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .package:not(.featured) .package-for { color: var(--ink-soft); }
+    .package.featured .package-for { color: #8a9aaa; border-color: #2a3a4a; }
+    .package-price {
+      font-family: var(--serif); font-size: 1.9rem; font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .package:not(.featured) .package-price { color: var(--ink); }
+    .package.featured .package-price { color: var(--white); }
+    .package-sub {
+      font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 28px;
+    }
+    .package.featured .package-sub { color: #6a7a8a; }
+    .package ul { list-style: none; }
+    .package ul li {
+      font-size: 0.86rem; line-height: 1.5;
+      padding: 8px 0; border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .package.featured ul li { border-color: #2a3a4a; }
+    .package:not(.featured) ul li { color: var(--ink-mid); }
+    .package.featured ul li { color: #c0cdd8; }
+    .package ul li::before {
+      content: '—'; flex-shrink: 0;
+      font-size: 0.7rem; margin-top: 3px;
+    }
+    .package:not(.featured) ul li::before { color: var(--gold); }
+    .package.featured ul li::before { color: var(--gold-lt); }
+    .package ul li:last-child { border-bottom: none; }
+
+    /* ── Founders ── */
+    .founders { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 56px; }
+    .founder { padding: 40px; background: var(--cream); }
+    .founder-name {
+      font-family: var(--serif); font-size: 1.5rem; font-weight: 600;
+      color: var(--ink); margin-bottom: 4px;
+    }
+    .founder-role {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+    }
+    .founder-bio {
+      font-size: 0.9rem; line-height: 1.75; color: var(--ink-mid);
+      margin-bottom: 20px;
+    }
+    .founder-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--ink-soft);
+      border: 1px solid var(--border); padding: 4px 10px;
+    }
+
+    /* ── Contact ── */
+    .contact-block {
+      margin-top: 56px; padding: 48px;
+      border: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: center; gap: 32px;
+    }
+    .contact-block h3 {
+      font-family: var(--serif); font-size: 1.8rem; font-weight: 500;
+      color: var(--ink); margin-bottom: 12px;
+    }
+    .contact-block p { font-size: 0.92rem; color: var(--ink-mid); line-height: 1.6; }
+    .contact-links { display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
+    .contact-link {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.86rem; color: var(--ink); text-decoration: none;
+      font-weight: 500; white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--gold); }
+    .contact-link svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--gold); }
+
+    /* ── Footer ── */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-logo {
+      font-family: var(--serif); font-size: 1.1rem; font-weight: 600;
+      color: var(--ink); letter-spacing: 0.04em;
+    }
+    .footer-logo span { color: var(--gold); }
+    footer p { font-size: 0.78rem; color: var(--ink-soft); }
+
+    /* ── Animations ── */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Mobile ── */
+    @media (max-width: 768px) {
+      .hero { padding: 64px 0 56px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 28px 24px; }
+      .stat:last-child { border-bottom: none; }
+      .packages { grid-template-columns: 1fr; }
+      .package { border-right: none; border-bottom: 1px solid var(--border); }
+      .package:last-child { border-bottom: none; }
+      .founders { grid-template-columns: 1fr; gap: 24px; }
+      .founder { padding: 28px; }
+      .contact-block { grid-template-columns: 1fr; }
+      .contact-links { flex-direction: row; flex-wrap: wrap; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="container">
+    <a href="#" class="nav-logo">Meridian<span>.</span></a>
+    <a href="mailto:meridian.your.support@gmail.com" class="cta-nav">Get in Touch</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <p class="hero-eyebrow">Meridian · Pune</p>
+    <h1>Digital presence that reflects your <em>actual standing</em></h1>
+    <p>We build websites, admissions funnels, and social media for colleges and businesses in Pune that have earned their reputation — and deserve to be found.</p>
+    <a href="mailto:meridian.your.support@gmail.com" class="hero-cta">
+      Start a conversation
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- About -->
+<section>
+  <div class="container">
+    <div class="fade-up">
+      <p class="section-label">About Meridian</p>
+      <h2 class="section-title">Some of Pune's most respected institutions are invisible online.</h2>
+      <p class="section-body">Not because they lack quality — but because they have never had the right team to translate their reputation into a digital presence. Meridian was founded on that observation. We work exclusively with educational institutions and growth-focused businesses in Pune. Our engagements are small by design — we take on a limited number of clients each quarter so that every project receives the full attention it deserves.</p>
+    </div>
+
+    <div class="stats fade-up" style="transition-delay: 0.15s">
+      <div class="stat">
+        <div class="stat-num">3–4 wk</div>
+        <div class="stat-label">Starter Pack delivery</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Pune-focused practice</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">IIM · AWS</div>
+        <div class="stat-label">Founder credentials</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Packages -->
+<section>
+  <div class="container">
+    <div class="fade-up">
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Three engagement levels. One standard of work.</h2>
+      <p class="section-body">Each package is designed for a different stage of digital maturity — from institutions with no presence at all to those ready to build a complete digital ecosystem.</p>
+    </div>
+
+    <div class="packages fade-up" style="transition-delay: 0.1s">
+
+      <div class="package">
+        <div class="package-tag">Starter Pack</div>
+        <div class="package-name">Foundation</div>
+        <div class="package-for">For junior colleges, coaching institutes, and local businesses with little to no digital presence.</div>
+        <div class="package-price">₹25,000</div>
+        <div class="package-sub">one-time · + ₹15,000/month (optional)</div>
+        <ul>
+          <li>Custom, mobile-first website (5–7 pages)</li>
+          <li>Google My Business setup & optimisation</li>
+          <li>Instagram account + first 12 posts</li>
+          <li>WhatsApp Business integration</li>
+          <li>Basic SEO setup</li>
+          <li>3–4 week delivery</li>
+        </ul>
+      </div>
+
+      <div class="package featured">
+        <div class="package-tag">Growth Pack — Most Chosen</div>
+        <div class="package-name">Conversion</div>
+        <div class="package-for">For engineering colleges and degree colleges with an outdated website or fragmented social presence.</div>
+        <div class="package-price">₹45,000</div>
+        <div class="package-sub">one-time · + ₹25,000/month</div>
+        <ul>
+          <li>Full website redesign with admissions funnel</li>
+          <li>Social media consolidation to single channel</li>
+          <li>Monthly content calendar + post creation</li>
+          <li>Google Ads or Meta Ads campaign setup</li>
+          <li>Monthly performance report</li>
+          <li>4–6 week delivery</li>
+        </ul>
+      </div>
+
+      <div class="package">
+        <div class="package-tag">Scale Pack</div>
+        <div class="package-name">Ecosystem</div>
+        <div class="package-for">For universities, large colleges, and multi-branch businesses ready for a full digital build.</div>
+        <div class="package-price">₹80,000</div>
+        <div class="package-sub">one-time · + ₹45,000/month</div>
+        <ul>
+          <li>Full website with CRM & lead tracking</li>
+          <li>Multi-platform social media management</li>
+          <li>Google & Meta paid advertising</li>
+          <li>WhatsApp admissions nurture sequences</li>
+          <li>Bi-weekly strategy calls</li>
+          <li>6–8 week delivery</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Founders -->
+<section>
+  <div class="container">
+    <div class="fade-up">
+      <p class="section-label">The Founders</p>
+      <h2 class="section-title">Built by people who have worked at scale.</h2>
+      <p class="section-body">We bring institutional rigour and engineering depth to every engagement — not freelancer availability.</p>
+    </div>
+
+    <div class="founders fade-up" style="transition-delay: 0.1s">
+
+      <div class="founder">
+        <div class="founder-name">Kshama BN</div>
+        <div class="founder-role">Co-Founder — Strategy, Delivery & Client Success</div>
+        <p class="founder-bio">Kshama holds an MBA from IIM Udaipur and a B.E. in Electronics & Communication from BMS Institute of Technology, Bangalore. She is a certified Project Management Professional (PMP) and an AWS Certified AI Practitioner, with experience spanning 5G, telecom, and IT transformation across organisations in India. At Meridian, she leads project governance, client communication, and delivery.</p>
+        <div class="founder-tags">
+          <span class="tag">IIM Udaipur</span>
+          <span class="tag">PMP</span>
+          <span class="tag">AWS AI Practitioner</span>
+          <span class="tag">5G &amp; Telecom</span>
+        </div>
+      </div>
+
+      <div class="founder">
+        <div class="founder-name">Karan Magdum</div>
+        <div class="founder-role">Co-Founder — Technology & Digital Architecture</div>
+        <p class="founder-bio">Karan is a software engineer with over six years of experience across Nokia (5G Control Plane), Philips (MRI Healthcare Platform), and Amazon Web Services, where he works as a Software Engineer in Dublin. He holds an M.S. in Computer Science from University College Dublin and a B.E. from BMS Institute of Technology, Bangalore. At Meridian, he leads the technical architecture of every product built — ensuring what is delivered is both visually strong and technically sound.</p>
+        <div class="founder-tags">
+          <span class="tag">AWS Dublin</span>
+          <span class="tag">Nokia 5G</span>
+          <span class="tag">Philips MRI</span>
+          <span class="tag">UCD M.S. CS</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section>
+  <div class="container fade-up">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">We typically respond within a few hours on weekdays.</h2>
+
+    <div class="contact-block">
+      <div>
+        <h3>Ready to discuss your institution's digital presence?</h3>
+        <p>We work with a small number of clients each quarter. If the timing is right, we would be glad to show you what we have already built — and what is possible.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:meridian.your.support@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+          meridian.your.support@gmail.com
+        </a>
+        <a href="https://wa.me/919480489853" class="contact-link" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          +91 94804 89853
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+    <div class="footer-logo">Meridian<span>.</span></div>
+    <p>© 2026 Meridian · Pune, India · Built for institutions that have earned their reputation.</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
