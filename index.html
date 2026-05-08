@@ -43,6 +43,8 @@
     .nav-location { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
     .nav-cta { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-lt); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
     .nav-cta:hover { color: var(--ink); border-color: var(--ink); }
+    .nav-cta-short { display: none; }
+    .nav-cta-full  { display: inline; }
 
     /* ── Hero ── */
     .hero { padding: 96px 0 80px; border-bottom: 1px solid var(--border); }
@@ -143,19 +145,54 @@
 
     /* ── Mobile ── */
     @media (max-width: 768px) {
-      .hero { padding: 60px 0 52px; }
+      /* Layout */
+      .container { padding: 0 20px; }
+      section { padding: 56px 0; }
+      .hero { padding: 52px 0 44px; }
+
+      /* Nav */
       .nav-location { display: none; }
-      .pillars { grid-template-columns: 1fr; }
-      .pillar { border-right: none; border-bottom: 1px solid var(--border); }
+      .nav-cta-short { display: inline; }
+      .nav-cta-full  { display: none; }
+
+      /* Typography */
+      .hero h1 { font-size: 2.1rem; }
+      .section-title { font-size: 1.75rem; }
+      .section-sub { font-size: 0.9rem; margin-bottom: 36px; }
+      .hero p { font-size: 0.95rem; margin-bottom: 36px; }
+      .hero-tagline { font-size: 1rem; }
+
+      /* Pillars */
+      .pillars { grid-template-columns: 1fr; margin-top: 44px; }
+      .pillar { border-right: none; border-bottom: 1px solid var(--border); padding: 24px 20px; }
       .pillar:last-child { border-bottom: none; }
+
+      /* Founders */
       .founders { grid-template-columns: 1fr; }
       .founder { padding: 32px 24px; }
+      .founder-bio { font-size: 0.85rem; }
+
+      /* Packages */
       .packages { grid-template-columns: 1fr; }
-      .package { border-right: none; border-bottom: 1px solid var(--border); }
+      .package { border-right: none; border-bottom: 1px solid var(--border); padding: 36px 24px; }
       .package:last-child { border-bottom: none; }
-      .sample-block { padding: 36px 24px; }
-      .cta-block { grid-template-columns: 1fr; padding: 40px 28px; }
-      .cta-links { flex-direction: row; flex-wrap: wrap; }
+
+      /* Sample */
+      .sample-block { padding: 32px 20px; }
+      .sample-block h3 { font-size: 1.2rem; }
+
+      /* CTA block */
+      .cta-block { grid-template-columns: 1fr; padding: 36px 24px; gap: 28px; }
+      .cta-block h3 { font-size: 1.5rem; }
+      .cta-links { flex-direction: column; gap: 20px; }
+      .cta-link { font-size: 0.95rem; padding: 12px 0; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.8rem; }
+      .hero-cta { width: 100%; justify-content: center; padding: 16px 24px; }
+      .founder-name { font-size: 1.3rem; }
+      .tags { gap: 5px; }
     }
   </style>
 </head>
@@ -165,7 +202,10 @@
   <div class="container nav-inner">
     <a href="#" class="nav-logo">Meridian<span>.</span></a>
     <span class="nav-location">Bengaluru · Dublin</span>
-    <a href="mailto:meridian.your.support@gmail.com" class="nav-cta">meridian.your.support@gmail.com</a>
+    <a href="mailto:mywebid007@gmail.com" class="nav-cta">
+      <span class="nav-cta-short">Contact Us</span>
+      <span class="nav-cta-full">mywebid007@gmail.com</span>
+    </a>
   </div>
 </nav>
 
@@ -176,7 +216,7 @@
     <h1>Digital presence for ambitious businesses <em>across India</em></h1>
     <p class="hero-tagline">"Your business, online. Done right."</p>
     <p>Some of India's most respected businesses — companies with loyal customers, years of hard-won reputation — are invisible online. Not because they lack quality, but because they have never had the right team to translate that reputation into a digital presence that works. We are that team.</p>
-    <a href="mailto:meridian.your.support@gmail.com" class="hero-cta">
+    <a href="mailto:mywebid007@gmail.com" class="hero-cta">
       Start a conversation
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
@@ -338,9 +378,9 @@
         </div>
         <div>
           <div class="cta-link-label">Email</div>
-          <a href="mailto:meridian.your.support@gmail.com" class="cta-link">
+          <a href="mailto:mywebid007@gmail.com" class="cta-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
-            meridian.your.support@gmail.com
+            mywebid007@gmail.com
           </a>
         </div>
         <div>
